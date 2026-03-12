@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNIT 01 Present Continuous</title>
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+        /* =========================================
+           기본 설정 (박스 사이징 & 반응형 셋업)
+           ========================================= */
+        * { box-sizing: border-box; }
+        body, html { 
+            margin: 0; padding: 0; font-family: 'Pretendard', sans-serif; 
+            overflow: hidden; 
+            background: #f5f7fa; 
+            height: 100vh; width: 100vw;
+            color: #0f172a;
+        }
+
+        #presentation-container {
+            width: 100vw; height: 100vh;
+            transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1); 
+        }
+
+        section { 
+            height: 100vh; width: 100vw;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; 
+            padding: 2vh 4vw; text-align: center; position: relative; 
+            overflow: hidden; 
+        }
+
+        .section-title { font-size: clamp(2.5rem, 5vh, 4.5rem); color: #0f172a; margin-bottom: 2vh; font-weight: 900; letter-spacing: -1px; }
+        .section-title span { color: #d4af37; }
+
+        /* =========================================
+           [1] 인트로 슬라이드
+           ========================================= */
+        #slide1 { background: radial-gradient(circle at center, #ffffff, #f0f4f8); }
+        .title-group { margin-top: -10vh; }
+        .main-title { font-size: clamp(4rem, 8vw, 8.5rem); font-weight: 900; margin-bottom: 2vh; letter-spacing: -2px; line-height: 1.1; color: #0f172a; text-shadow: 3px 3px 15px rgba(0,0,0,0.1); }
+        .sub-title { font-size: clamp(2rem, 4vw, 4rem); font-weight: 900; opacity: 0.9; margin-top: 0; color: #d4af37; letter-spacing: 2px; }
+        
+        .presenter-info { position: absolute; bottom: 8vh; right: 5vw; text-align: right; border-top: 5px solid #d4af37; padding-top: 2vh; }
+        .dept-name { font-size: clamp(1.5rem, 2.5vw, 2.5rem); font-weight: 800; margin-bottom: 1vh; color: #334155;}
+        .user-name { font-size: clamp(2rem, 3.5vw, 3.5rem); font-weight: 900; color: #0f172a;}
+        
+        .key-hint { position: absolute; bottom: 3vh; font-size: clamp(1rem, 1.5vw, 1.5rem); font-weight: 900; background: #ffffff; border: 3px solid #cbd5e1; padding: 1vh 2vw; border-radius: 30px; color: #475569; box-shadow: 0 5px 15px rgba(0,0,0,0.05);}
+
+        /* =========================================
+           [2] 목차 슬라이드 (간소화된 6단계)
+           ========================================= */
+        #slide2 { background: #f5f7fa; }
+        .toc-container { display: flex; flex-direction: column; gap: 2vh; width: 100%; max-width: 900px; text-align: left; }
+        .toc-item { 
+            display: flex; align-items: center; background: #ffffff; 
+            padding: 2vh 4vw; border-radius: 15px; border: 4px solid #0f172a; 
+            box-shadow: 0 10px 20px rgba(15,23,42,0.08);
+            opacity: 0; transform: translateY(20px); transition: all 0.5s ease;
+        }
+        .toc-item.show { opacity: 1; transform: translateY(0); }
+        .toc-num { font-size: clamp(2rem, 3.5vh, 2.8rem); font-weight: 900; color: #d4af37; margin-right: 3vw; border-right: 4px solid #cbd5e1; padding-right: 3vw;}
+        .toc-text { font-size: clamp(2.5rem, 4vh, 3.5rem); font-weight: 900; color: #0f172a; }
+
+        /* =========================================
+           [3] 1. 형태와 규칙 
+           ========================================= */
+        #slide3 { background: #f5f7fa; justify-content: center; }
+        .form-container { display: flex; gap: 2vw; width: 95vw; max-width: 1500px; justify-content: space-between; align-items: stretch; height: 60vh;}
+        .form-box { flex: 1; background: #ffffff; border: 5px solid #0f172a; border-radius: 25px; padding: 4vh 2.5vw; text-align: left; opacity: 0; transform: translateY(30px); transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 15px 30px rgba(15,23,42,0.1); display: flex; flex-direction: column;}
+        .form-box.show { opacity: 1; transform: translateY(0); }
+        
+        .form-type { color: #d4af37; font-weight: 900; font-size: clamp(2.5rem, 4vh, 3.5rem); margin-bottom: 2vh; border-bottom: 4px solid #f1f5f9; padding-bottom: 1.5vh; text-align: center;}
+        .form-rule { color: #1e293b; font-weight: 900; font-size: clamp(2.2rem, 3.8vh, 3.2rem); margin-bottom: 3vh; background: #f8fafc; padding: 2vh; border-radius: 15px; border-left: 10px solid #3b82f6; text-align: center; letter-spacing: 1px;}
+        .form-rule span { color: #ef4444; } 
+        
+        .form-ex-wrap { margin-top: auto; background: #f1f5f9; padding: 2.5vh 2vw; border-radius: 15px; border: 2px solid #cbd5e1;}
+        .form-ex { font-size: clamp(1.8rem, 3vh, 2.5rem); font-weight: 900; color: #059669; display: block; margin-bottom: 1vh;}
+        .form-kor { font-size: clamp(1.4rem, 2.2vh, 2rem); color: #475569; font-weight: 800; display: block;}
+
+        /* =========================================
+           [4] 1-2. V-ing 만드는 법 
+           ========================================= */
+        #slide4 { background: #f5f7fa; justify-content: center; }
+        .ving-container { display: grid; grid-template-columns: 1fr 1fr; gap: 3vh 2vw; width: 95vw; max-width: 1400px; height: 65vh; }
+        .ving-box { background: #ffffff; border: 5px solid #0f172a; border-radius: 20px; padding: 3vh 3vw; text-align: left; opacity: 0; transform: scale(0.95); transition: all 0.5s; box-shadow: 0 15px 30px rgba(15,23,42,0.1); display: flex; flex-direction: column; justify-content: space-between;}
+        .ving-box.show { opacity: 1; transform: scale(1); }
+        .ving-title { font-size: clamp(2.2rem, 3.8vh, 3.2rem); font-weight: 900; color: #d4af37; margin-bottom: 1.5vh; border-bottom: 3px solid #f1f5f9; padding-bottom: 1vh;}
+        .ving-rule { font-size: clamp(1.8rem, 3.2vh, 2.8rem); font-weight: 800; color: #1e293b; line-height: 1.4;}
+        .ving-rule span { color: #ef4444; font-weight: 900;} 
+        .ving-ex { font-size: clamp(2rem, 3.5vh, 3.2rem); font-weight: 900; color: #059669; background: #f8fafc; padding: 1.5vh 2vw; border-radius: 12px; border-left: 8px solid #10b981; margin-top: 2vh;}
+
+        /* =========================================
+           [5] 2. 내용 설명 (예문 폰트 최대화 및 여백 최적화)
+           ========================================= */
+        #slide5 { background: #f5f7fa; justify-content: flex-start; padding-top: 4vh; }
+        .cards-wrapper { display: flex; gap: 2vw; justify-content: center; align-items: stretch; margin-top: 1vh; width: 95vw; max-width: 1600px; height: 75vh; perspective: 2000px; }
+        .flip-card { flex: 1; height: 100%; perspective: 2000px; }
+        .flip-card-inner { width: 100%; height: 100%; transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); transform-style: preserve-3d; position: relative; border-radius: 25px; box-shadow: 0 20px 40px rgba(15,23,42,0.15); }
+        .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+        
+        .flip-card-front, .flip-card-back { width: 100%; height: 100%; position: absolute; backface-visibility: hidden; border-radius: 25px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+        .flip-card-front { color: white; border: 5px solid #0f172a; padding: 3vh 2vw; }
+        #flipCard1 .flip-card-front { background: linear-gradient(135deg, #1e293b, #0f172a); }
+        #flipCard2 .flip-card-front { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+        #flipCard3 .flip-card-front { background: linear-gradient(135deg, #d4af37, #b45309); }
+
+        .card-icon { font-size: clamp(4rem, 10vh, 8rem); margin-bottom: 2vh; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.3)); }
+        .card-num { font-size: clamp(1.2rem, 2vh, 1.8rem); font-weight: 800; opacity: 0.9; letter-spacing: 3px; margin-bottom: 1vh;}
+        .card-title { font-size: clamp(3rem, 6vh, 5rem); font-weight: 900; margin-bottom: 1vh; }
+        .card-subtitle { font-size: clamp(1.5rem, 2.5vh, 2.2rem); font-weight: 700; }
+
+        /* 뒷면 레이아웃 최적화 (여백 줄이고 균등 분배) */
+        .flip-card-back { background: #ffffff; color: #0f172a; transform: rotateY(180deg); text-align: left; border: 5px solid #0f172a; padding: 2vh 1.5vw; justify-content: flex-start; }
+        .back-title { font-size: clamp(2.2rem, 3.5vh, 3.2rem); font-weight: 900; color: #d4af37; margin-bottom: 1vh; border-bottom: 3px solid #f1f5f9; padding-bottom: 1vh; width: 100%; text-align: center; flex-shrink: 0;}
+        
+        .ex-wrapper { display: flex; flex-direction: column; justify-content: space-evenly; flex-grow: 1; width: 100%; gap: 1vh; }
+        .ex-group { width: 100%; }
+        
+        /* 예문 폰트 최대화 */
+        .item-ex { font-size: clamp(1.6rem, 2.8vh, 3rem); font-weight: 900; color: #0f172a; margin-bottom: 0.5vh; background: #f8fafc; border-left: 8px solid #d4af37; padding: 1.2vh 1vw; border-radius: 0 10px 10px 0; display: block; line-height: 1.2; word-break: keep-all; border: 1px solid #e2e8f0; border-left-color: #d4af37;}
+        .item-kor { font-size: clamp(1.3rem, 2vh, 2.2rem); color: #475569; font-weight: 800; display: block; padding-left: 10px; line-height: 1.2; }
+
+        /* =========================================
+           [6] 3. 퀴즈 타임 
+           ========================================= */
+        #slide6 { background: #f5f7fa; justify-content: center; padding-top: 2vh;}
+        
+        .quiz-container { width: 95%; max-width: 1200px; display: flex; flex-direction: column; align-items: center; }
+        .quiz-progress { font-size: clamp(1.4rem, 2.5vh, 2.2rem); color: #d4af37; font-weight: 900; margin-bottom: 2vh; letter-spacing: 2px; background: #0f172a; padding: 0.8vh 2vw; border-radius: 20px; }
+        .quiz-question { font-size: clamp(2rem, 4vh, 3.5rem); font-weight: 900; line-height: 1.3; margin-bottom: 2.5vh; background: #ffffff; padding: 3vh 4vw; border-radius: 20px; width: 100%; border: 5px solid #0f172a; box-shadow: 0 15px 30px rgba(15,23,42,0.1); color: #0f172a;}
+        .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5vh 2vw; width: 100%; }
+        .quiz-btn { background: #ffffff; color: #0f172a; font-size: clamp(1.8rem, 3.2vh, 2.8rem); font-weight: 900; padding: 2vh 2.5vw; border-radius: 15px; border: 4px solid #cbd5e1; cursor: pointer; transition: all 0.2s; text-align: left; }
+        .quiz-btn:hover { transform: translateY(-3px); border-color: #0f172a;}
+        .quiz-btn.correct { background: #10b981 !important; color: white !important; border-color: #059669 !important; transform: scale(1.02); box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);}
+        .quiz-btn.wrong { background: #ef4444 !important; color: white !important; border-color: #dc2626 !important; animation: shake 0.4s; }
+        @keyframes shake { 0%, 100% {transform: translateX(0);} 25% {transform: translateX(-10px);} 75% {transform: translateX(10px);} }
+        .quiz-exp { font-size: clamp(1.6rem, 2.8vh, 2.5rem); font-weight: 900; color: #0f172a; margin-top: 2.5vh; background: #ffffff; border: 5px solid #10b981; border-left-width: 15px; padding: 1.5vh 3vw; border-radius: 15px; opacity: 0; transform: translateY(10px); transition: all 0.5s; width: 100%; text-align: left; }
+        .quiz-exp.show { opacity: 1; transform: translateY(0); }
+
+        /* =========================================
+           [7] 4. 추가 학습 (상태동사 불가)
+           ========================================= */
+        #slide7 { background: #f5f7fa; justify-content: center; padding-top: 2vh; } 
+        #slide7 .section-title { margin-bottom: 1vh; } 
+        .slide5-desc { font-size: clamp(1.8rem, 3vh, 2.5rem); margin-top: 0; margin-bottom: 1.5vh; color: #475569; font-weight: 900; background: #fff; padding: 0.8vh 2vw; border-radius: 15px; border: 4px solid #cbd5e1;}
+        
+        .state-verb-table { width: 100%; max-width: 1700px; border-collapse: collapse; background: #ffffff; border-radius: 20px; overflow: hidden; border: 5px solid #0f172a; box-shadow: 0 15px 30px rgba(15,23,42,0.1); }
+        .state-verb-table th { background: #0f172a; color: white; padding: 1.2vh 2vw; font-weight: 900; font-size: clamp(2rem, 3.2vh, 3rem); border-bottom: 4px solid #d4af37;}
+        .state-verb-table td { padding: 1.2vh 1.5vw; border-bottom: 2px solid #f1f5f9; text-align: left; vertical-align: middle; }
+        .state-verb-table tr:last-child td { border-bottom: none; }
+        
+        .verb-category { font-weight: 900; color: #d4af37; width: 12%; text-align: center !important; font-size: clamp(1.8rem, 3.2vh, 2.8rem); border-right: 4px dashed #cbd5e1; background: #f8f9fc;}
+        .verb-list { font-weight: 900; color: #0f172a; width: 22%; line-height: 1.3; font-size: clamp(1.8rem, 3vh, 2.6rem);}
+        .verb-example { width: 66%; }
+        
+        .example-wrap { display: flex; align-items: center; justify-content: space-between; gap: 1vw; }
+        .state-box { flex: 1; text-align: left; }
+        
+        .action-box { flex: 1.2; background: #f8fafc; border: 3px solid #cbd5e1; border-left: 10px solid #3b82f6; padding: 0.8vh 1vw; border-radius: 12px; opacity: 0; visibility: hidden; transform: translateX(20px); transition: all 0.4s ease; }
+        .action-box.show { opacity: 1; visibility: visible; transform: translateX(0); }
+
+        .action-title { color: #1d4ed8; font-weight: 900; font-size: clamp(1.2rem, 2vh, 1.8rem); display: block; margin-bottom: 0.2vh; }
+        .action-ex { color: #0f172a; font-weight: 900; font-size: clamp(1.8rem, 3.2vh, 2.8rem); display: block; margin-bottom: 0.2vh; line-height: 1.2;}
+        .action-kor { color: #475569; font-size: clamp(1.3rem, 2.2vh, 1.8rem); display: block; font-weight: 800;}
+        
+        .correct-ex { color: #059669; font-weight: 900; display: block; margin-bottom: 0.2vh; font-size: clamp(1.8rem, 3.2vh, 2.8rem);}
+        .wrong-ex { color: #dc2626; text-decoration: none; font-size: clamp(1.5rem, 2.5vh, 2.2rem); display: block; font-weight: 800;}
+
+        /* =========================================
+           [8] 4. 추가 학습 2 (특별한 쓰임)
+           ========================================= */
+        #slide8 { background: #f5f7fa; justify-content: center; }
+        .special-container { display: flex; flex-direction: column; gap: 3vh; width: 95vw; max-width: 1500px; height: 75vh; justify-content: center;}
+        
+        .special-box { background: #ffffff; border: 5px solid #0f172a; border-radius: 25px; padding: 4vh 4vw; text-align: left; opacity: 0; transform: translateX(-50px); transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: flex; align-items: center; justify-content: space-between; gap: 4vw; box-shadow: 0 15px 30px rgba(15,23,42,0.1); flex: 1;}
+        .special-box.show { opacity: 1; transform: translateX(0); }
+        
+        .special-info { flex: 1.2; }
+        .special-title { font-size: clamp(2.5rem, 4.5vh, 4rem); color: #d4af37; font-weight: 900; margin-bottom: 1.5vh; }
+        .special-title span { background: #0f172a; color: white; padding: 0.5vh 1vw; border-radius: 10px; margin-right: 1vw;}
+        .special-desc { font-size: clamp(1.8rem, 3vh, 2.8rem); color: #475569; font-weight: 800; line-height: 1.4; word-break: keep-all;}
+        
+        .special-ex-wrap { flex: 1; background: #f8fafc; padding: 3.5vh 3vw; border-radius: 20px; border: 4px solid #cbd5e1; border-left: 12px solid #10b981; }
+        #sbox1 .special-ex-wrap { border-left-color: #ef4444; } 
+        
+        .special-ex { font-size: clamp(2.2rem, 3.5vh, 3.5rem); font-weight: 900; color: #0f172a; display: block; margin-bottom: 1.5vh; line-height: 1.2;}
+        .special-kor { font-size: clamp(1.6rem, 2.5vh, 2.2rem); color: #475569; font-weight: 800; display: block;}
+
+        /* =========================================
+           [9] 5. 실전 모의고사 
+           ========================================= */
+        #slide9 { background: #f5f7fa; justify-content: center; padding-top: 1vh;}
+        
+        .exam-container { width: 100%; max-width: 1400px; height: 90vh; max-height: 90vh; background: #ffffff; padding: 2vh 4vw; border-radius: 25px; box-shadow: 0 15px 30px rgba(15,23,42,0.1); border: 5px solid #0f172a; text-align: left; display: flex; flex-direction: column; justify-content: flex-start; }
+        
+        .exam-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #f1f5f9; padding-bottom: 1vh; margin-bottom: 1.5vh; }
+        .exam-badge { background: #dc2626; color: white; font-weight: 900; padding: 0.5vh 1.5vw; border-radius: 10px; font-size: clamp(1.4rem, 2.2vh, 2.2rem); letter-spacing: 2px;}
+        .exam-progress { font-size: clamp(1.6rem, 2.5vh, 2.5rem); font-weight: 900; color: #475569; }
+        
+        .exam-q-box { flex-grow: 1; display: flex; flex-direction: column; justify-content: flex-start; }
+        .exam-q { font-size: clamp(1.8rem, 3.2vh, 3.2rem); font-weight: 800; color: #0f172a; margin-bottom: 1.5vh; line-height: 1.4; word-break: keep-all;}
+        .exam-q b { color: #d4af37; font-size: 1.1em; margin-right: 0.5vw;}
+        
+        .exam-opts { display: flex; flex-direction: column; gap: 1vh; }
+        .exam-opt-btn { background: #f8fafc; border: 3px solid #cbd5e1; border-radius: 12px; padding: 1.2vh 2vw; font-size: clamp(1.6rem, 2.8vh, 2.8rem); font-weight: 800; color: #1e293b; text-align: left; cursor: pointer; transition: all 0.2s; display: flex; align-items: flex-start;}
+        .exam-opt-btn:hover { background: #f1f5f9; border-color: #94a3b8; transform: translateX(5px); }
+        .exam-opt-btn span.num { font-weight: 900; color: #d4af37; margin-right: 1.5vw; font-size: 1.2em; margin-top: 0.2vh;}
+        
+        .exam-dialogue { background: #f1f5f9; padding: 1.5vh 3vw; border-radius: 12px; border-left: 8px solid #3b82f6; margin-bottom: 2vh; font-size: clamp(1.6rem, 2.8vh, 2.6rem); line-height: 1.5; font-weight: 800; color: #1e293b;}
+        .exam-dialogue p { margin: 0.5vh 0; }
+        .exam-dialogue u { text-decoration-color: #ef4444; text-decoration-thickness: 3px; }
+        
+        .exam-input-wrap { display: flex; gap: 2vw; align-items: center; margin-top: 2vh; }
+        .exam-input { flex: 1; padding: 2vh 2vw; font-size: clamp(1.8rem, 3vh, 3rem); font-weight: 900; border: 4px solid #cbd5e1; border-radius: 12px; outline: none; transition: border-color 0.3s; color: #0f172a; font-family: 'Pretendard', sans-serif;}
+        .exam-input:focus { border-color: #d4af37; }
+        .exam-submit { background: #0f172a; color: white; font-weight: 900; font-size: clamp(1.8rem, 3vh, 3rem); padding: 0 4vw; border: none; border-radius: 12px; cursor: pointer; transition: all 0.2s; font-family: 'Pretendard', sans-serif;}
+        .exam-submit:hover { background: #1e293b; transform: scale(1.05); }
+        
+        .exam-feedback { opacity: 0; transform: translateY(10px); transition: all 0.4s; margin-top: auto; background: #ffffff; border: 4px solid #10b981; border-left-width: 15px; padding: 1.5vh 2vw; border-radius: 12px; font-size: clamp(1.6rem, 2.8vh, 2.5rem); font-weight: 800; color: #0f172a; line-height: 1.4; display: none;}
+        .exam-feedback.show { opacity: 1; transform: translateY(0); display: block; }
+        .exam-feedback.error { border-color: #ef4444; border-left-color: #ef4444; color: #ef4444; }
+
+        .exam-opt-btn.correct { background: #10b981; color: white; border-color: #059669; }
+        .exam-opt-btn.correct span.num { color: white; }
+        .exam-opt-btn.wrong { background: #ef4444; color: white; border-color: #dc2626; animation: shake 0.4s; }
+        .exam-opt-btn.wrong span.num { color: white; }
+
+        /* =========================================
+           [10~12] 6. 제작 과정 슬라이드 
+           ========================================= */
+        .dev-slide { background: #0f172a; color: white; justify-content: flex-start; padding-top: 8vh; }
+        .dev-slide .section-title { color: white; margin-bottom: 2vh; }
+        .dev-slide .sub-desc { font-size: clamp(1.8rem, 3vh, 2.5rem); color: #cbd5e1; font-weight: 800; margin-bottom: 3vh;}
+
+        .dev-content-box { 
+            background: #1e293b; border: 4px solid #334155; border-radius: 20px; 
+            padding: 3vh 4vw; max-width: 1200px; width: 90%; text-align: center;
+            opacity: 0; transform: translateY(30px); transition: all 0.6s ease;
+            display: flex; flex-direction: column; align-items: center; gap: 2vh;
+        }
+        .dev-content-box.show { opacity: 1; transform: translateY(0); border-color: #d4af37; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+        
+        .dev-img-wrap { width: 100%; max-width: 900px; border-radius: 15px; overflow: hidden; border: 3px solid #cbd5e1; background: white;}
+        .dev-img-wrap img { width: 100%; display: block; }
+
+        .prompt-grid-11 { display: flex; gap: 2vw; justify-content: center; width: 90vw; max-width: 1400px; align-items: stretch; height: 65vh; }
+        .prompt-item-11 { flex: 1; border: 4px solid #334155; border-radius: 15px; overflow: hidden; opacity: 0; transform: translateY(20px); transition: all 0.5s; box-shadow: 0 10px 30px rgba(0,0,0,0.5); background: white; display: flex; justify-content: center; align-items: center; padding: 1vh;}
+        .prompt-item-11.show { opacity: 1; transform: translateY(0); border-color: #d4af37; }
+        .prompt-item-11 img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+        
+        .prompt-grid-12 { position: relative; width: 90vw; max-width: 1400px; height: 75vh; margin: 0 auto; }
+        .prompt-item-12 { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 5px solid #334155; border-radius: 20px; opacity: 0; transform: scale(0.9); transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 20px 50px rgba(0,0,0,0.8); background: white; display: flex; justify-content: center; align-items: center;}
+        
+        #promptImg1.show { opacity: 1; transform: scale(1) rotate(-1.5deg) translate(-1vw, -1vh); z-index: 10; border-color: #d4af37;}
+        #promptImg2.show { opacity: 1; transform: scale(1) rotate(1deg) translate(1vw, 1vh); z-index: 20; border-color: #d4af37;}
+        #promptImg3.show { opacity: 1; transform: scale(1) rotate(-0.5deg) translate(0, -2vh); z-index: 30; border-color: #d4af37;}
+        
+        .prompt-item-12 img { width: 100%; height: 100%; object-fit: contain; display: block;}
+
+        /* =========================================
+           [13] 마무리 (Q&A) 
+           ========================================= */
+        #slide13 { background: radial-gradient(circle at center, #ffffff, #f0f4f8); justify-content: center; }
+        .thank-you-title { font-size: clamp(6rem, 12vw, 10rem); font-weight: 900; color: #0f172a; margin-bottom: 1vh; text-shadow: 3px 3px 15px rgba(0,0,0,0.1); letter-spacing: -2px;}
+        .thank-you-title span { color: #d4af37; }
+        .qa-text { font-size: clamp(2.5rem, 5vh, 4rem); font-weight: 900; color: #475569; margin-bottom: 6vh; letter-spacing: 5px; }
+        .fin-text { font-size: clamp(1.8rem, 3.5vh, 2.8rem); font-weight: 900; background: #0f172a; color: white; padding: 2vh 4vw; border-radius: 40px; box-shadow: 0 10px 20px rgba(15,23,42,0.2);}
+
+    </style>
+</head>
+<body>
+
+    <div id="presentation-container">
+
+        <section id="slide1">
+            <div class="title-group">
+                <h1 class="main-title">UNIT 01<br>Present Continuous</h1>
+                <p class="sub-title">현재진행형</p>
+            </div>
+            <div class="presenter-info">
+                <p class="dept-name">영어영문학과 20학번</p>
+                <p class="user-name">이우석</p>
+            </div>
+            <div class="key-hint">스페이스바(Space) 또는 화면 스와이프로 진행하세요</div>
+        </section>
+
+        <section id="slide2">
+            <h2 class="section-title"><span>발표</span> 순서</h2>
+            <div class="toc-container">
+                <div class="toc-item" id="toc1"><span class="toc-num">01</span><span class="toc-text">형태와 규칙</span></div>
+                <div class="toc-item" id="toc2"><span class="toc-num">02</span><span class="toc-text">내용 설명</span></div>
+                <div class="toc-item" id="toc3"><span class="toc-num">03</span><span class="toc-text">퀴즈 타임</span></div>
+                <div class="toc-item" id="toc4"><span class="toc-num">04</span><span class="toc-text">추가 학습</span></div>
+                <div class="toc-item" id="toc5"><span class="toc-num">05</span><span class="toc-text">모의고사 풀이</span></div>
+                <div class="toc-item" id="toc6"><span class="toc-num">06</span><span class="toc-text">제작 과정</span></div>
+            </div>
+        </section>
+
+        <section id="slide3">
+            <h2 class="section-title"><span>01.</span> 형태와 규칙</h2>
+            <div class="form-container">
+                <div class="form-box" id="formBox1">
+                    <div class="form-type">긍정문 (Affirmative)</div>
+                    <div class="form-rule">S + be동사(am, are, is) + V-ing</div>
+                    <div class="form-ex-wrap">
+                        <span class="form-ex">She is driving to work.</span>
+                        <span class="form-kor">그녀는 출근하는 중이다.</span>
+                    </div>
+                </div>
+                <div class="form-box" id="formBox2">
+                    <div class="form-type">부정문 (Negative)</div>
+                    <div class="form-rule">S + be + <span>not</span> + V-ing</div>
+                    <div class="form-ex-wrap">
+                        <span class="form-ex">It isn't raining anymore.</span>
+                        <span class="form-kor">더 이상 비가 내리지 않는다.</span>
+                    </div>
+                </div>
+                <div class="form-box" id="formBox3">
+                    <div class="form-type">의문문 (Question)</div>
+                    <div class="form-rule">Be + S + V-ing?</div>
+                    <div class="form-ex-wrap">
+                        <span class="form-ex">Are you enjoying it?</span>
+                        <span class="form-kor">너는 (새 직장을) 즐기고 있니?</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="slide4">
+            <h2 class="section-title"><span>01.</span> V-ing 만드는 법</h2>
+            <div class="ving-container">
+                <div class="ving-box" id="vingBox1">
+                    <div>
+                        <div class="ving-title">1. 대부분의 동사</div>
+                        <div class="ving-rule">동사원형 끝에 그냥 <span>+ ing</span></div>
+                    </div>
+                    <div class="ving-ex">play ➔ playing<br>work ➔ working</div>
+                </div>
+                <div class="ving-box" id="vingBox2">
+                    <div>
+                        <div class="ving-title">2. -e로 끝나는 동사</div>
+                        <div class="ving-rule">끝에 있는 <span>e를 빼고</span> + ing</div>
+                    </div>
+                    <div class="ving-ex">make ➔ making<br>take ➔ taking</div>
+                </div>
+                <div class="ving-box" id="vingBox3">
+                    <div>
+                        <div class="ving-title">3. -ie로 끝나는 동사</div>
+                        <div class="ving-rule">ie를 <span>y로 바꾸고</span> + ing</div>
+                    </div>
+                    <div class="ving-ex">lie ➔ lying<br>tie ➔ tying</div>
+                </div>
+                <div class="ving-box" id="vingBox4">
+                    <div>
+                        <div class="ving-title">4. 단모음 + 단자음</div>
+                        <div class="ving-rule">끝 자음을 <span>한 번 더 쓰고</span> + ing</div>
+                    </div>
+                    <div class="ving-ex">run ➔ running<br>sit ➔ sitting</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="slide5">
+            <h2 class="section-title"><span>02.</span> 내용 설명</h2>
+            <div class="cards-wrapper">
+                <div class="flip-card" id="flipCard1">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="card-num">CONCEPT 01</div><div class="card-icon">📸</div>
+                            <div class="card-title">동작</div><div class="card-subtitle">말하는 시점의 움직임</div>
+                        </div>
+                        <div class="flip-card-back">
+                            <div class="back-title">📸 동작 (말하는 지금)</div>
+                            <div class="ex-wrapper">
+                                <div class="ex-group">
+                                    <span class="item-ex">She is taking a picture.</span>
+                                    <span class="item-kor">그녀는 (지금) 사진을 찍고 있다.</span>
+                                </div>
+                                <div class="ex-group">
+                                    <span class="item-ex">He is tying his shoelaces.</span>
+                                    <span class="item-kor">그는 (지금) 신발끈을 묶고 있다.</span>
+                                </div>
+                                <div class="ex-group">
+                                    <span class="item-ex">They are crossing the road.</span>
+                                    <span class="item-kor">그들은 (지금) 길을 건너고 있다.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card" id="flipCard2">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="card-num">CONCEPT 02</div><div class="card-icon">📚</div>
+                            <div class="card-title">과정</div><div class="card-subtitle">한시적 진행 (Process)</div>
+                        </div>
+                        <div class="flip-card-back">
+                            <div class="back-title">📚 과정</div>
+                            <div class="ex-wrapper">
+                                <div class="ex-group">
+                                    <span class="item-ex">Where's Mark?<br>He is taking a shower.</span>
+                                    <span class="item-kor">마크 어딨어? 샤워하는 중이야.</span>
+                                </div>
+                                <div class="ex-group">
+                                    <span class="item-ex">Jane wants to work in Japan,<br>so she is learning Japanese.</span>
+                                    <span class="item-kor">제인은 일본에서 일하고 싶어 해서, 일본어를 배우고 있다.</span>
+                                </div>
+                                <div class="ex-group">
+                                    <span class="item-ex">I don't have anywhere to live right now, so I'm staying with friends.</span>
+                                    <span class="item-kor">당장 살 곳이 없어. 그래서 친구들과 지내는 중이야.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card" id="flipCard3">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="card-num">CONCEPT 03</div><div class="card-icon">📈</div>
+                            <div class="card-title">변화</div><div class="card-subtitle">상태의 이동 (Change)</div>
+                        </div>
+                        <div class="flip-card-back">
+                            <div class="back-title">📈 변화</div>
+                            <div class="ex-wrapper">
+                                <div class="ex-group">
+                                    <span class="item-ex">Is your English getting better?</span>
+                                    <span class="item-kor">네 영어 실력이 늘고 있니?</span>
+                                </div>
+                                <div class="ex-group">
+                                    <span class="item-ex">At first I didn't like my job,<br>but I'm starting to enjoy it now.</span>
+                                    <span class="item-kor">처음엔 일이 싫었지만, 지금은 즐기기 시작했어.</span>
+                                </div>
+                                <div class="ex-group">
+                                    <span class="item-ex">The weather is getting colder.</span>
+                                    <span class="item-kor">날씨가 점점 추워지고 있다.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="slide6">
+            <h2 class="section-title"><span>03.</span> 퀴즈 타임</h2>
+            <div class="quiz-container">
+                <div class="quiz-progress" id="quizProgress">QUIZ 1 / 3</div>
+                <div class="quiz-question" id="quizQuestion">질문이 여기에 표시됩니다.</div>
+                <div class="quiz-options" id="quizOptions"></div>
+                <div class="quiz-exp" id="quizExp">해설이 여기에 표시됩니다.</div>
+            </div>
+        </section>
+
+        <section id="slide7">
+            <h2 class="section-title"><span>04.</span> 추가 학습 (1) : 상태동사</h2>
+            <p class="slide5-desc">상태를 나타내는 동사는 기본적으로 <span style="color: #d4af37; font-weight: 900;">현재진행형 불가</span></p>
+            
+            <table class="state-verb-table">
+                <tr><th>분류</th><th>대표 동사</th><th>예문 비교 (O / X)</th></tr>
+                <tr>
+                    <td class="verb-category">소유</td><td class="verb-list">have, belong<br>own</td>
+                    <td class="verb-example">
+                        <div class="example-wrap">
+                            <div class="state-box"><span class="correct-ex">⭕ I have a car.</span><span class="wrong-ex">❌ I am having a car.</span></div>
+                            <div class="action-box" id="actionBox1"><span class="action-title">▶ [동작] 먹다</span><span class="action-ex">I am having lunch.</span><span class="action-kor">(점심 먹는 중)</span></div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="verb-category">지각</td><td class="verb-list">see, taste<br>smell</td>
+                    <td class="verb-example">
+                        <div class="example-wrap">
+                            <div class="state-box"><span class="correct-ex">⭕ The soup smells good.</span><span class="wrong-ex">❌ The soup is smelling good.</span></div>
+                            <div class="action-box" id="actionBox2"><span class="action-title">▶ [동작] 의도적으로 맡다</span><span class="action-ex">I am smelling the soup.</span><span class="action-kor">(냄새 맡는 중)</span></div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="verb-category">감정</td><td class="verb-list">love, hate<br>want</td>
+                    <td class="verb-example">
+                        <div class="example-wrap">
+                            <div class="state-box"><span class="correct-ex">⭕ I want this book.</span><span class="wrong-ex">❌ I am wanting this book.</span></div>
+                            <div class="action-box" id="actionBox3"><span class="action-title">▶ [변화] 상태의 정도가 커짐</span>
+                                <span class="action-ex">My love for him is growing stronger.</span>
+                                <span class="action-kor">(그에 대한 나의 사랑이 커지고 있다)</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="verb-category">인지</td><td class="verb-list">know, realize<br>believe</td>
+                    <td class="verb-example">
+                        <div class="example-wrap">
+                            <div class="state-box"><span class="correct-ex">⭕ I know the answer.</span><span class="wrong-ex">❌ I am knowing the answer.</span></div>
+                            <div class="action-box" id="actionBox4"><span class="action-title">▶ [변화] 상태의 정도가 커짐</span>
+                                <span class="action-ex">My degree of belief in AI is increasing.</span>
+                                <span class="action-kor">(AI에 대한 믿음의 정도가 커지고 있다)</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </section>
+
+        <section id="slide8">
+            <h2 class="section-title"><span>04.</span> 추가 학습 (2) : 특별한 쓰임</h2>
+            <div class="special-container">
+                <div class="special-box" id="sbox1">
+                    <div class="special-info">
+                        <div class="special-title"><span>1</span> Always + 진행형</div>
+                        <div class="special-desc">
+                            너무 자주 반복되는 행동에 대한 <span style="color: #ef4444;">짜증이나 불평</span>을 나타낼 때 사용할 수 있습니다.
+                        </div>
+                    </div>
+                    <div class="special-ex-wrap">
+                        <span class="special-ex">He is always losing his keys!</span>
+                        <span class="special-kor">그는 (짜증나게) 항상 열쇠를 잃어버려!</span>
+                    </div>
+                </div>
+                
+                <div class="special-box" id="sbox2">
+                    <div class="special-info">
+                        <div class="special-title"><span>2</span> 확정된 미래 (Arrangements)</div>
+                        <div class="special-desc">
+                            미래를 나타내는 부사(tonight, tomorrow 등)와 함께 쓰여 <span style="color: #10b981;">이미 확정된 개인적 계획</span>을 나타냅니다.
+                        </div>
+                    </div>
+                    <div class="special-ex-wrap">
+                        <span class="special-ex">I am meeting Jane tonight.</span>
+                        <span class="special-kor">나 오늘 밤 제인 만나기로 했어. (이미 약속됨)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="slide9">
+            <h2 class="section-title"><span>05.</span> 모의고사 풀이</h2>
+            <div class="exam-container">
+                <div class="exam-header">
+                    <div class="exam-badge">MIDTERM EXAM</div>
+                    <div class="exam-progress" id="examProgress">문제 1 / 3</div>
+                </div>
+                <div class="exam-q-box" id="examQBox">
+                    </div>
+                <div class="exam-feedback" id="examFeedback">해설이 여기에 나옵니다.</div>
+            </div>
+        </section>
+
+        <section id="slide10" class="dev-slide">
+            <h2 class="section-title"><span>06.</span> 제작 과정 (1/3) : 기획 및 구조화</h2>
+            <p class="sub-desc">AI에게 명확한 목표와 목차를 제시하여 뼈대를 잡는 과정</p>
+            <div class="dev-content-box" id="devBox1">
+                <div class="dev-img-wrap">
+                    <img src="캡처8.PNG" alt="기획 프롬프트 캡처 이미지">
+                </div>
+            </div>
+        </section>
+
+        <section id="slide11" class="dev-slide">
+            <h2 class="section-title"><span>06.</span> 제작 과정 (2/3) : AI 협업 코딩</h2>
+            <p class="sub-desc">클릭하여 프롬프트 진행 과정 확인하기</p>
+            <div class="prompt-grid-11">
+                <div class="prompt-item-11" id="slide11Img1">
+                    <img src="캡처9.PNG" alt="AI 기획안 도출">
+                </div>
+                <div class="prompt-item-11" id="slide11Img2">
+                    <img src="캡처10.PNG" alt="HTML/CSS 코딩 요청">
+                </div>
+            </div>
+        </section>
+
+        <section id="slide12" class="dev-slide">
+            <h2 class="section-title"><span>06.</span> 제작 과정 (3/3) : 내용 및 구성의 비판적 검토를 활용한 수정</h2>
+            <p class="sub-desc">클릭하여 실제 요청한 프롬프트 기록 확인하기</p>
+            <div class="prompt-grid-12">
+                <div class="prompt-item-12" id="promptImg1">
+                    <img src="캡처5.PNG" alt="수정 프롬프트 1">
+                </div>
+                <div class="prompt-item-12" id="promptImg2">
+                    <img src="캡처6.PNG" alt="수정 프롬프트 2">
+                </div>
+                <div class="prompt-item-12" id="promptImg3">
+                    <img src="캡처7.PNG" alt="수정 프롬프트 3">
+                </div>
+            </div>
+        </section>
+
+        <section id="slide13">
+            <h1 class="thank-you-title">Thank <span>You</span></h1>
+            <p class="qa-text">Q & A</p>
+            <div class="fin-text">지금까지 발표를 들어주셔서 감사합니다.</div>
+        </section>
+
+    </div> 
+
+    <script>
+        // ----------------------------------------------------
+        // 마스터 프레젠테이션 엔진
+        // ----------------------------------------------------
+        let currentSlide = 1;
+        const totalSlides = 13; 
+        let isAnimating = false;
+
+        let tocCount = 0;          // max 6
+        let formBoxCount = 0;      
+        let vingBoxCount = 0;      
+        let flipCount = 0;         
+        let actionRevealCount = 0; 
+        let specialCount = 0;      
+        
+        let dev1Shown = false;
+        let slide11ImgCount = 0; 
+        let promptImgCount = 0;  
+
+        const container = document.getElementById('presentation-container');
+
+        // [스와이프 변수]
+        let touchstartX = 0;
+        let touchstartY = 0;
+        let touchendX = 0;
+        let touchendY = 0;
+
+        // 키보드 이벤트
+        window.addEventListener('keydown', (e) => {
+            if (isAnimating) return; 
+            
+            if (document.activeElement.id === 'examShortInput') {
+                if(e.key === 'Enter') checkExamShort();
+                return;
+            }
+
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+                e.preventDefault(); nextStep();
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                e.preventDefault(); prevStep();
+            }
+        });
+
+        // 클릭(화면 터치) 이벤트 - 모바일 터치 지원
+        document.addEventListener('click', (e) => {
+            if (isAnimating) return;
+            // 퀴즈 버튼이나 입력창, 제출 버튼 클릭 시 무시
+            if (e.target.tagName === 'BUTTON' || e.target.tagName === 'INPUT' || e.target.closest('button')) return;
+            
+            nextStep();
+        });
+
+        // 스와이프 이벤트 (모바일)
+        window.addEventListener('touchstart', e => {
+            touchstartX = e.changedTouches[0].screenX;
+            touchstartY = e.changedTouches[0].screenY;
+        });
+
+        window.addEventListener('touchend', e => {
+            touchendX = e.changedTouches[0].screenX;
+            touchendY = e.changedTouches[0].screenY;
+            handleGesture();
+        });
+
+        function handleGesture() {
+            if (isAnimating) return;
+            if (document.activeElement.id === 'examShortInput') return;
+
+            const diffX = touchendX - touchstartX;
+            const diffY = touchendY - touchstartY;
+
+            // X축 스와이프가 크고 일정 이상 밀었을 때
+            if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 40) {
+                if (diffX < 0) nextStep(); // 왼쪽 밀기 (다음)
+                else prevStep();           // 오른쪽 밀기 (이전)
+            }
+        }
+
+        function nextStep() {
+            if (currentSlide === 2 && tocCount < 6) { 
+                isAnimating = true; tocCount++; document.getElementById('toc'+tocCount).classList.add('show'); setTimeout(()=>isAnimating=false, 300); 
+            } 
+            else if (currentSlide === 3 && formBoxCount < 3) { 
+                isAnimating = true; formBoxCount++; document.getElementById('formBox'+formBoxCount).classList.add('show'); setTimeout(()=>isAnimating=false, 300); 
+            } 
+            else if (currentSlide === 4 && vingBoxCount < 4) { 
+                isAnimating = true; vingBoxCount++; document.getElementById('vingBox'+vingBoxCount).classList.add('show'); setTimeout(()=>isAnimating=false, 300); 
+            }
+            else if (currentSlide === 5 && flipCount < 3) { flipNextCard(); } 
+            else if (currentSlide === 6) { handleQuizNext(); } 
+            else if (currentSlide === 7 && actionRevealCount < 4) { revealNextAction(); } 
+            else if (currentSlide === 8 && specialCount < 2) { 
+                isAnimating = true; specialCount++; document.getElementById('sbox'+specialCount).classList.add('show'); setTimeout(()=>isAnimating=false, 400); 
+            } 
+            else if (currentSlide === 9) { handleExamNext(); } 
+            else if (currentSlide === 10 && !dev1Shown) { 
+                isAnimating = true; dev1Shown = true; document.getElementById('devBox1').classList.add('show'); setTimeout(()=>isAnimating=false, 500); 
+            }
+            else if (currentSlide === 11 && slide11ImgCount < 2) { 
+                isAnimating = true; slide11ImgCount++; document.getElementById('slide11Img'+slide11ImgCount).classList.add('show'); setTimeout(()=>isAnimating=false, 400); 
+            }
+            else if (currentSlide === 12 && promptImgCount < 3) { 
+                isAnimating = true; promptImgCount++; document.getElementById('promptImg'+promptImgCount).classList.add('show'); setTimeout(()=>isAnimating=false, 500); 
+            }
+            else if (currentSlide < totalSlides) { goToSlide(currentSlide + 1); }
+        }
+
+        function prevStep() {
+            if (currentSlide === 2 && tocCount > 0) { 
+                isAnimating = true; document.getElementById('toc'+tocCount).classList.remove('show'); tocCount--; setTimeout(()=>isAnimating=false, 300); 
+            } 
+            else if (currentSlide === 3 && formBoxCount > 0) { 
+                isAnimating = true; document.getElementById('formBox'+formBoxCount).classList.remove('show'); formBoxCount--; setTimeout(()=>isAnimating=false, 300); 
+            } 
+            else if (currentSlide === 4 && vingBoxCount > 0) { 
+                isAnimating = true; document.getElementById('vingBox'+vingBoxCount).classList.remove('show'); vingBoxCount--; setTimeout(()=>isAnimating=false, 300); 
+            }
+            else if (currentSlide === 5 && flipCount > 0) { unflipLastCard(); } 
+            else if (currentSlide === 6) { handleQuizPrev(); } 
+            else if (currentSlide === 7 && actionRevealCount > 0) { hideLastAction(); }
+            else if (currentSlide === 8 && specialCount > 0) { 
+                isAnimating = true; document.getElementById('sbox'+specialCount).classList.remove('show'); specialCount--; setTimeout(()=>isAnimating=false, 400); 
+            } 
+            else if (currentSlide === 9) { handleExamPrev(); }
+            else if (currentSlide === 10 && dev1Shown) { 
+                isAnimating = true; dev1Shown = false; document.getElementById('devBox1').classList.remove('show'); setTimeout(()=>isAnimating=false, 500); 
+            }
+            else if (currentSlide === 11 && slide11ImgCount > 0) { 
+                isAnimating = true; document.getElementById('slide11Img'+slide11ImgCount).classList.remove('show'); slide11ImgCount--; setTimeout(()=>isAnimating=false, 400); 
+            }
+            else if (currentSlide === 12 && promptImgCount > 0) { 
+                isAnimating = true; document.getElementById('promptImg'+promptImgCount).classList.remove('show'); promptImgCount--; setTimeout(()=>isAnimating=false, 500); 
+            }
+            else if (currentSlide > 1) { goToSlide(currentSlide - 1); }
+        }
+
+        function goToSlide(slideNum) {
+            currentSlide = slideNum;
+            container.style.transform = `translateY(-${(currentSlide - 1) * 100}vh)`;
+            isAnimating = true;
+            setTimeout(() => { isAnimating = false; }, 800); 
+        }
+
+        function flipNextCard() { isAnimating = true; flipCount++; document.getElementById('flipCard' + flipCount).classList.add('flipped'); setTimeout(() => { isAnimating = false; }, 800); }
+        function unflipLastCard() { isAnimating = true; document.getElementById('flipCard' + flipCount).classList.remove('flipped'); flipCount--; setTimeout(() => { isAnimating = false; }, 800); }
+        function revealNextAction() { isAnimating = true; actionRevealCount++; document.getElementById('actionBox' + actionRevealCount).classList.add('show'); setTimeout(() => { isAnimating = false; }, 400); }
+        function hideLastAction() { isAnimating = true; document.getElementById('actionBox' + actionRevealCount).classList.remove('show'); actionRevealCount--; setTimeout(() => { isAnimating = false; }, 400); }
+
+
+        // ----------------------------------------------------
+        // 6번 슬라이드: 일반 퀴즈 
+        // ----------------------------------------------------
+        const basicQuizData = [
+            {
+                q: "Q1. 빈칸에 들어갈 말로 가장 적절한 것은?<br>\"You can turn off the music. I _________ to it.\"",
+                opts: ["don't listen", "didn't listen", "am not listening", "not listening"], 
+                ans: 2, 
+                exp: "💡 말하는 시점(지금)에 음악을 듣고 있지 않은 '실시간 동작'이므로 현재진행형(am not listening)이 맞습니다."
+            },
+            {
+                q: "Q2. 빈칸에 들어갈 말로 가장 적절한 것은?<br>\"Andrew started evening classes recently. He _________ Japanese.\"",
+                opts: ["learns", "is learning", "learned", "has learned"], 
+                ans: 1, 
+                exp: "💡 말하는 바로 그 순간이 아니더라도, 요즈음 지속적으로 진행 중인 상황(과정)이므로 현재진행형을 사용합니다."
+            },
+            {
+                q: "Q3. 빈칸에 들어갈 말로 가장 적절한 것은?<br><br><span style='font-size:clamp(1.8rem, 3.5vh, 3rem); color:#d4af37;'>\"We need to leave soon. It _________ late.\"</span>",
+                opts: ["is making", "is doing", "is getting", "is taking"],
+                ans: 2, 
+                exp: "💡 시간이 점점 늦어지고 있는 '변화 중인 상황'을 나타내며, 형용사 late와 함께 쓰이는 동사는 get(is getting)입니다."
+            }
+        ];
+
+        let curBasicQuiz = 0;
+        let isBasicAnswered = false;
+
+        function loadBasicQuiz() {
+            isBasicAnswered = false;
+            document.getElementById('quizExp').classList.remove('show');
+            const data = basicQuizData[curBasicQuiz];
+            document.getElementById('quizProgress').innerHTML = `QUIZ ${curBasicQuiz + 1} / 3`;
+            document.getElementById('quizQuestion').innerHTML = data.q;
+            const optsContainer = document.getElementById('quizOptions');
+            optsContainer.innerHTML = "";
+            data.opts.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-btn';
+                btn.innerHTML = `①②③④`[idx] + " " + opt;
+                btn.onclick = () => {
+                    if (isBasicAnswered) return;
+                    isBasicAnswered = true;
+                    if (idx === data.ans) { btn.classList.add('correct'); } 
+                    else { btn.classList.add('wrong'); optsContainer.children[data.ans].classList.add('correct'); }
+                    document.getElementById('quizExp').innerHTML = data.exp;
+                    document.getElementById('quizExp').classList.add('show');
+                };
+                optsContainer.appendChild(btn);
+            });
+        }
+        function handleQuizNext() {
+            if (!isBasicAnswered) return; 
+            if (curBasicQuiz < basicQuizData.length - 1) { curBasicQuiz++; loadBasicQuiz(); } 
+            else { goToSlide(7); } 
+        }
+        function handleQuizPrev() {
+            if (isBasicAnswered) { loadBasicQuiz(); } 
+            else if (curBasicQuiz > 0) { curBasicQuiz--; loadBasicQuiz(); } 
+            else { goToSlide(5); } 
+        }
+        loadBasicQuiz();
+
+        // ----------------------------------------------------
+        // 9번 슬라이드: 실전 모의고사 (심화 문제)
+        // ----------------------------------------------------
+        const examData = [
+            {
+                type: "mcq", 
+                q: "<b>[문제 1]</b> 다음 문장 속 현재진행형의 숨은 의미(뉘앙스)를 분석한 것으로 <u>가장 적절하지 않은</u> 것은?",
+                opts: [
+                    "I <b>am meeting</b> my friends tonight.<br><span style='font-size:0.8em; color:#475569;'>➔ 이미 약속이 완료된 확정된 미래 계획</span>",
+                    "He <b>is always leaving</b> his socks on the floor.<br><span style='font-size:0.8em; color:#475569;'>➔ 빈번한 행동에 대한 화자의 짜증</span>",
+                    "I <b>am living</b> with my sister until I find a house.<br><span style='font-size:0.8em; color:#475569;'>➔ 영구적이고 지속적인 상태</span>",
+                    "I <b>am reading</b> a great book.<br><span style='font-size:0.8em; color:#475569;'>➔ 당장 안 읽더라도 요즘 진행 중인 과정</span>"
+                ],
+                ans: 2, 
+                exp: "🎯 <b>정답: 3번</b><br>💡 현재진행형의 핵심 본질 중 하나는 <b>'일시성(temporary)'</b>입니다. 언젠가 끝날 일시적인 상황(until I find a house)에 쓰이며, 영구적인 상태는 단순현재(live)를 씁니다."
+            },
+            {
+                type: "mcq", 
+                q: "<b>[문제 2]</b> 다음 중 어법상 가장 <u>적절한</u> 문장을 고르시오.",
+                opts: [
+                    "This coffee is tasting really bitter.",
+                    "I am seeing a doctor right now.",
+                    "He is having a large house in Seoul.",
+                    "She is knowing the truth now."
+                ],
+                ans: 1, 
+                exp: "🎯 <b>정답: 2번</b><br>💡 'see a doctor'에서 'see'는 '(의사에게) 진료를 받다'라는 <b>동작</b>을 나타내므로 현재진행형이 가능합니다. 1, 3, 4번은 모두 <b>상태</b>를 나타내므로 진행형 불가!"
+            },
+            {
+                type: "short-answer", 
+                q: "<b>[문제 3]</b> 다음 괄호 안의 단어를 활용하여 빈칸에 알맞은 형태를 <b>직접 입력</b>하시오.<br><br><span style='font-size:0.85em; color:#475569;'>\"My sister is so annoying! She _______________________ (always / borrow) my clothes without asking!\"</span>",
+                ansList: ["is always borrowing", "isalwaysborrowing"], 
+                exp: "🎯 <b>정답: is always borrowing</b><br>💡 'always + 진행형'은 빈번한 행동에 대한 짜증이나 불평을 나타내는 특수 용법입니다!"
+            }
+        ];
+
+        let curExamStep = 0;
+        let isExamAnswered = false;
+
+        const examQBox = document.getElementById('examQBox');
+        const examFeedback = document.getElementById('examFeedback');
+        const examProgress = document.getElementById('examProgress');
+
+        function loadExam() {
+            isExamAnswered = false;
+            examFeedback.classList.remove('show');
+            examFeedback.className = 'exam-feedback'; 
+            
+            const data = examData[curExamStep];
+            examProgress.innerHTML = `문제 ${curExamStep + 1} / 3`;
+            
+            let html = `<div class="exam-q">${data.q}</div>`;
+
+            if (data.type === 'mcq') {
+                html += `<div class="exam-opts" id="examOpts">`;
+                data.opts.forEach((opt, idx) => {
+                    html += `<button class="exam-opt-btn" onclick="checkExamMCQ(${idx}, this)"><span class="num">${idx+1}</span><div>${opt}</div></button>`;
+                });
+                html += `</div>`;
+            } 
+            else if (data.type === 'mcq-dialogue') {
+                html += `<div class="exam-dialogue">${data.dialogue}</div>`;
+                html += `<div class="exam-opts" style="display: grid; grid-template-columns: 1fr 1fr;" id="examOpts">`;
+                data.opts.forEach((opt, idx) => {
+                    html += `<button class="exam-opt-btn" onclick="checkExamMCQ(${idx}, this)" style="padding: 1.2vh 2vw;">${opt}</button>`;
+                });
+                html += `</div>`;
+            }
+            else if (data.type === 'short-answer') {
+                html += `<div class="exam-input-wrap">`;
+                html += `<input type="text" id="examShortInput" class="exam-input" placeholder="정답을 영어로 입력하세요" autocomplete="off">`;
+                html += `<button class="exam-submit" onclick="checkExamShort()">제출</button>`;
+                html += `</div>`;
+            }
+
+            examQBox.innerHTML = html;
+        }
+
+        function checkExamMCQ(selectedIdx, btnElement) {
+            if(isExamAnswered) return;
+            isExamAnswered = true;
+            
+            const data = examData[curExamStep];
+            const buttons = document.getElementById('examOpts').children;
+
+            if (selectedIdx === data.ans) {
+                btnElement.classList.add('correct');
+                showExamFeedback(data.exp, true);
+            } else {
+                btnElement.classList.add('wrong');
+                buttons[data.ans].classList.add('correct');
+                showExamFeedback(data.exp, false);
+            }
+        }
+
+        function checkExamShort() {
+            if(isExamAnswered) return;
+            const inputVal = document.getElementById('examShortInput').value.trim().toLowerCase();
+            const cleanInput = inputVal.replace(/\s+/g, ''); 
+            
+            if(inputVal === "") return; 
+            
+            isExamAnswered = true;
+            const data = examData[curExamStep];
+            
+            let isCorrect = data.ansList.includes(inputVal) || data.ansList.includes(cleanInput);
+
+            const inputEl = document.getElementById('examShortInput');
+            if (isCorrect) {
+                inputEl.style.borderColor = '#10b981';
+                inputEl.style.color = '#10b981';
+                showExamFeedback(data.exp, true);
+            } else {
+                inputEl.style.borderColor = '#ef4444';
+                inputEl.style.color = '#ef4444';
+                showExamFeedback(`❌ <b>오답입니다! 입력하신 답: ${inputVal}</b><br><br>` + data.exp, false);
+            }
+        }
+
+        function showExamFeedback(text, isCorrect) {
+            examFeedback.innerHTML = text;
+            if(!isCorrect) examFeedback.classList.add('error');
+            examFeedback.classList.add('show');
+        }
+
+        function handleExamNext() {
+            if (!isExamAnswered) return; 
+            if (curExamStep < examData.length - 1) {
+                curExamStep++;
+                loadExam();
+            } else {
+                goToSlide(10); 
+            }
+        }
+
+        function handleExamPrev() {
+            if (isExamAnswered) {
+                loadExam(); 
+            } else if (curExamStep > 0) {
+                curExamStep--;
+                loadExam();
+            } else {
+                goToSlide(8); 
+            }
+        }
+
+        loadExam();
+
+    </script>
+</body>
+</html>
